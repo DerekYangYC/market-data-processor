@@ -1,0 +1,29 @@
+{
+  "api": {
+    "api_key": "your_api_key_here",
+    "api_secret": "your_api_secret_here",
+    "testnet": false
+  },
+  "websocket": {
+    "mainnet": {
+      "linear": "wss://stream.bybit.com/v5/public/linear",
+      "spot": "wss://stream.bybit.com/v5/public/spot",
+      "inverse": "wss://stream.bybit.com/v5/public/inverse",
+      "option": "wss://stream.bybit.com/v5/public/option",
+      "private": "wss://stream.bybit.com/v5/private"
+    },
+    "testnet": {
+      "linear": "wss://stream-testnet.bybit.com/v5/public/linear",
+      "spot": "wss://stream-testnet.bybit.com/v5/public/spot",
+      "inverse": "wss://stream-testnet.bybit.com/v5/public/inverse",
+      "option": "wss://stream-testnet.bybit.com/v5/public/option",
+      "private": "wss://stream-testnet.bybit.com/v5/private"
+    }
+  },
+  "trading": {
+    "default_symbol": "NVDAXUSDT",
+    "default_depth": 50,
+    "ping_interval_seconds": 20,
+    "stats_interval_seconds": 5
+  }
+}
