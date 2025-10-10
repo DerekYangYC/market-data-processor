@@ -38,6 +38,7 @@ impl BybitTradingClient {
     }
 
     /// Create a new order
+    #[allow(clippy::too_many_arguments)]
     pub async fn create_order(
         &self,
         category: Category,
@@ -219,13 +220,10 @@ impl BybitTradingClient {
         symbol: Option<String>,
     ) -> Result<GetPositionResponse> {
         // Positions are only available for perpetual contracts
-        match category {
-            Category::Spot => {
-                return Err(anyhow::anyhow!(
-                    "Positions are not available for spot trading"
-                ));
-            }
-            _ => {}
+        if let Category::Spot = category {
+            return Err(anyhow::anyhow!(
+                "Positions are not available for spot trading"
+            ));
         }
 
         let mut params_vec = vec![
