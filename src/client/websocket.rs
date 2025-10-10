@@ -30,6 +30,11 @@ impl BybitOrderBookClient {
         }
     }
 
+    /// Get a reference to the orderbook for external use
+    pub fn get_orderbook(&self) -> Arc<RwLock<OrderBook>> {
+        Arc::clone(&self.orderbook)
+    }
+
     pub async fn connect_and_subscribe(&self) -> Result<()> {
         let ws_url = self.settings.get_websocket_url(&self.market_type)?;
         let url = Url::parse(&ws_url)?;
@@ -197,5 +202,25 @@ impl BybitOrderBookClient {
                 }
             }
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn test_get_orderbook() {
+        let settings = Settings::default();
+        let client = BybitOrderBookClient::new(
+            settings,
+            "BTCUSDT".to_string(),
+            50,
+            "spot".to_string(),
+        );
+
+        let orderbook = client.get_orderbook();
+        let book = orderbook.read().await;
+        assert_eq!(book.symbol, "BTCUSDT");
     }
 }

@@ -5,4 +5,4 @@ pub mod utils;
 
 pub use config::Settings;
 pub use models::{OrderBook, PriceLevel};
-pub use client::BybitOrderBookClient;
+pub use client::{BybitOrderBookClient, BybitTradingClient};
