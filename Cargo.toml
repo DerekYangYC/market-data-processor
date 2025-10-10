@@ -18,3 +18,4 @@ indexmap = "2.11.1"
 hmac = "0.13.0-rc.1"
 sha2 = "0.11.0-rc.2"
 hex = "0.4.3"
+reqwest = { version = "0.12", features = ["json"] }

@@ -12,6 +12,17 @@ pub struct ApiConfig {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RestEndpoints {
+    pub base_url: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RestConfig {
+    pub mainnet: RestEndpoints,
+    pub testnet: RestEndpoints,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WebSocketEndpoints {
     pub linear: String,
     pub spot: String,
@@ -38,6 +49,7 @@ pub struct TradingConfig {
 pub struct Settings {
     pub api: ApiConfig,
     pub websocket: WebSocketConfig,
+    pub rest: RestConfig,
     pub trading: TradingConfig,
 }
 
@@ -69,6 +81,14 @@ impl Settings {
         };
 
         Ok(url.clone())
+    }
+
+    pub fn get_rest_url(&self) -> String {
+        if self.api.testnet {
+            self.rest.testnet.base_url.clone()
+        } else {
+            self.rest.mainnet.base_url.clone()
+        }
     }
 
     pub fn validate(&self) -> Result<()> {
@@ -114,6 +134,14 @@ impl Default for Settings {
                     inverse: "wss://stream-testnet.bybit.com/v5/public/inverse".to_string(),
                     option: "wss://stream-testnet.bybit.com/v5/public/option".to_string(),
                     private: "wss://stream-testnet.bybit.com/v5/private".to_string(),
+                },
+            },
+            rest: RestConfig {
+                mainnet: RestEndpoints {
+                    base_url: "https://api.bybit.com".to_string(),
+                },
+                testnet: RestEndpoints {
+                    base_url: "https://api-testnet.bybit.com".to_string(),
                 },
             },
             trading: TradingConfig {
